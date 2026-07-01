@@ -8,19 +8,19 @@ metadata:
     managed-by: prebuild
 data:
   # --- Interface identity (from the UI) ---
-  INTERFACE_ID: "7650"
-  SCENARIO_ID: "1234"
-  INTERFACE_LEANIX_URL: "https://adidas.leanix.net/adidasProduction/factsheet/Interface/7650"
+  INTERFACE_ID: "6644"
+  SCENARIO_ID: "8943"
+  INTERFACE_LEANIX_URL: "https://adidas.leanix.net/adidasProduction/factsheet/Interface/6644"
   ENVIRONMENT: "SIT"
 
   # --- Source system (resolved from metadata.sources) ---
-  SOURCE_SYSTEM: "afs"
+  SOURCE_SYSTEM: "gk"
   SOURCE_HOST: "${source.host}"
   SOURCE_PORT: "${source.port}"
   SOURCE_USER: "${source.user}"
 
   # --- Target system (resolved from metadata.targets) ---
-  TARGET_SYSTEM: "wms"
+  TARGET_SYSTEM: "pos"
   TARGET_JDBC_URL: "${target.jdbcUrl}"
   TARGET_HOST: "${target.host}"
 
@@ -35,7 +35,6 @@ data:
   KAFKA_SECURITY_PROTOCOL: "PLAINTEXT"
 
   # --- Performance tuning (resolved from performance.yaml by App size) ---
-  EMS_MAX_SESSIONS: "100"
-  EMS_FLOW_LIMIT: "512MB"
-  KAFKA_MAX_SESSIONS: "25"
-  KAFKA_FLOW_LIMIT: "5000"
+  # EMS uses Max Session; Kafka uses BW_APPLICATION_JOB_FLOWLIMIT (per tuning doc).
+  EMS_MAX_SESSIONS: "10"
+  KAFKA_FLOW_LIMIT: "30"
