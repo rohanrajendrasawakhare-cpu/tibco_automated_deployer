@@ -9,20 +9,20 @@ metadata:
 data:
   # --- Interface identity (from the UI) ---
   INTERFACE_ID: "7650"
-  SCENARIO_ID: "1234"
+  SCENARIO_ID: "1367"
   INTERFACE_LEANIX_URL: "https://adidas.leanix.net/adidasProduction/factsheet/Interface/7650"
   ENVIRONMENT: "SIT"
 
   # --- Source system (resolved from metadata.sources) ---
-  SOURCE_SYSTEM: "afs"
-  SOURCE_HOST: "${source.host}"
-  SOURCE_PORT: "${source.port}"
-  SOURCE_USER: "${source.user}"
+  SOURCE_SYSTEM: "ATR"
+  SOURCE_HOST: "atr.svc.internal"
+  SOURCE_PORT: "8443"
+  SOURCE_USER: "atr_svc"
 
   # --- Target system (resolved from metadata.targets) ---
-  TARGET_SYSTEM: "wms"
-  TARGET_JDBC_URL: "${target.jdbcUrl}"
-  TARGET_HOST: "${target.host}"
+  TARGET_SYSTEM: "indy"
+  TARGET_JDBC_URL: "jdbc:tibco://indy.svc.internal:1521/indy"
+  TARGET_HOST: "indy.svc.internal"
 
   # --- TIBCO EMS (resolved by namespace) ---
   EMS_SERVER_URL: "tcp://ems-payments.sit.internal:7222"
@@ -35,7 +35,6 @@ data:
   KAFKA_SECURITY_PROTOCOL: "PLAINTEXT"
 
   # --- Performance tuning (resolved from performance.yaml by App size) ---
-  EMS_MAX_SESSIONS: "100"
-  EMS_FLOW_LIMIT: "512MB"
-  KAFKA_MAX_SESSIONS: "25"
-  KAFKA_FLOW_LIMIT: "5000"
+  # EMS uses Max Session; Kafka uses BW_APPLICATION_JOB_FLOWLIMIT (per tuning doc).
+  EMS_MAX_SESSIONS: "10"
+  KAFKA_FLOW_LIMIT: "30"

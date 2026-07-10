@@ -1,0 +1,28 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: csddistribution-ems-config
+  namespace: ns-csddistribution-sit
+  labels:
+    app: tibco-bw
+    product-area: csddistribution
+    managed-by: prebuild
+data:
+  # --- EMS values DERIVED from the Confluence naming conventions ---
+  # These are resolved by picking a product area (+ optional system/object/app)
+  # on the Generate or EMS Naming page — no metadata lookup table needed.
+  EMS_PRODUCT_AREA: "${emsName.productArea}"
+  EMS_SERVER_NAME: "${emsName.serverName}"
+  EMS_SERVER_URL: "${emsName.serverUrl}"
+  EMS_JNDI_URL: "${emsName.jndiUrl}"
+  EMS_JNDI_URL_FT: "${emsName.jndiUrlFT}"
+  EMS_QUEUE_CONNECTION_FACTORY: "${emsName.queueConnectionFactory}"
+  EMS_TOPIC_CONNECTION_FACTORY: "${emsName.topicConnectionFactory}"
+  EMS_QUEUE_NAME: "${emsName.queueName}"
+  EMS_TOPIC_NAME: "${emsName.topicName}"
+  EMS_USER: "${emsName.user}"
+
+  # --- Engine / flow tuning (from the performance Confluence page) ---
+  BW_ENGINE_THREADCOUNT: "8"
+  EMS_MAX_SESSION: "5"
+  EMS_MIN_QTP: "1"
