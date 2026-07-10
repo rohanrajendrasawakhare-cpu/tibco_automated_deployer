@@ -1,0 +1,40 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: payments-interface-config
+  namespace: ns-payments-dev
+  labels:
+    app: tibco-bw
+    managed-by: prebuild
+data:
+  # --- Interface identity (from the UI) ---
+  INTERFACE_ID: "5678"
+  SCENARIO_ID: "4356"
+  INTERFACE_LEANIX_URL: "https://adidas.leanix.net/adidasProduction/factsheet/Interface/5678"
+  ENVIRONMENT: "DEV"
+
+  # --- Source system (resolved from metadata.sources) ---
+  SOURCE_SYSTEM: "dtc"
+  SOURCE_HOST: "dtc.svc.internal"
+  SOURCE_PORT: "8443"
+  SOURCE_USER: "dtc_svc"
+
+  # --- Target system (resolved from metadata.targets) ---
+  TARGET_SYSTEM: "turkey"
+  TARGET_JDBC_URL: "jdbc:tibco://turkey.svc.internal:1521/turkey"
+  TARGET_HOST: "turkey.svc.internal"
+
+  # --- TIBCO EMS (resolved by namespace) ---
+  EMS_SERVER_URL: "tcp://ems-payments.dev.internal:7222"
+  EMS_USER: "ems_payments"
+  EMS_SSL_ENABLED: "false"
+
+  # --- Kafka (resolved by environment) ---
+  KAFKA_BOOTSTRAP_SERVERS: "kafka-dev-1:9092,kafka-dev-2:9092"
+  KAFKA_SCHEMA_REGISTRY: "http://schema-registry.dev.internal:8081"
+  KAFKA_SECURITY_PROTOCOL: "PLAINTEXT"
+
+  # --- Performance tuning (resolved from performance.yaml by App size) ---
+  # EMS uses Max Session; Kafka uses BW_APPLICATION_JOB_FLOWLIMIT (per tuning doc).
+  EMS_MAX_SESSIONS: "10"
+  KAFKA_FLOW_LIMIT: "30"
