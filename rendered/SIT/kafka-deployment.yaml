@@ -24,15 +24,15 @@ spec:
           # --- Pod resources (resolved from performance.yaml by App size) ---
           resources:
             requests:
-              cpu: "500m"
-              memory: "1Gi"
+              cpu: "125m"
+              memory: "1152Mi"
             limits:
-              cpu: "1"
-              memory: "2Gi"
+              cpu: "1000m"
+              memory: "1728Mi"
           env:
-            # --- Heap memory (JVM) ---
+            # --- Heap memory: -Xms = mean, -Xmx = max (per tuning doc) ---
             - name: JAVA_OPTS
-              value: "-Xms1024m -Xmx1024m"
+              value: "-Xms512m -Xmx1152m"
           # ConfigMap supplies the EMS/Kafka tuning (max sessions, flow limit).
           envFrom:
             - configMapRef:
