@@ -1,0 +1,221 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: wmstjdc-deliverynote-afs-chn-sub
+  labels:
+    typeserv: wmstjdc-deliverynote-afs-chn-sub
+spec:
+  selector:
+    matchLabels:
+      typeserv: wmstjdc-deliverynote-afs-chn-sub
+  strategy:
+    type: Recreate
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        typeserv: wmstjdc-deliverynote-afs-chn-sub
+    spec:
+      containers:
+        - name: wmstjdc-deliverynote-afs-chn-sub
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            readOnlyRootFilesystem: true
+          image: registry.tools.3stripes.net/csddistribution/csddistribution/wmstjdc-deliverynote-afs-chn-sub:alpine.AdidasOSOpenJre11.bwcebase2.9.2.v1_v1.0.0_sit
+          imagePullPolicy: Always
+          volumeMounts:
+            - mountPath: /tmp
+              name: tibcohome
+            - mountPath: /resources/addons/certs/
+              name: certs-share
+              readOnly: true
+          env:
+            - name: KafkaKeyPassword
+              valueFrom:
+                secretKeyRef:
+                  name: certificate-secret-password
+                  key: password
+            - name: KafkaKeyStorePassword
+              valueFrom:
+                secretKeyRef:
+                  name: certificate-secret-password
+                  key: password
+            - name: ObjectKafkaPassword
+              valueFrom:
+                secretKeyRef:
+                  name: certificate-secret-password
+                  key: password
+            - name: KafkaProducerKeyPassword
+              valueFrom:
+                secretKeyRef:
+                  name: certificate-secret-password
+                  key: password
+            - name: ObjectKafkaSourcePassword
+              valueFrom:
+                secretKeyRef:
+                  name: certificate-secret-password
+                  key: password
+            - name: KafkaSourceKeyStorePassword
+              valueFrom:
+                secretKeyRef:
+                  name: certificate-secret-password
+                  key: password
+            - name: ObjectKafkaTargetPassword
+              valueFrom:
+                secretKeyRef:
+                  name: certificate-secret-password
+                  key: password
+            - name: KafkaTargetKeyStorePassword
+              valueFrom:
+                secretKeyRef:
+                  name: certificate-secret-password
+                  key: password
+            - name: KafkaTargetKeyPassword
+              valueFrom:
+                secretKeyRef:
+                  name: certificate-secret-password
+                  key: password
+            - name: KafkaProducerKeyStorePassword
+              valueFrom:
+                secretKeyRef:
+                  name: certificate-secret-password
+                  key: password
+            - name: ObjectKafkaKeyStorePassword
+              valueFrom:
+                secretKeyRef:
+                  name: certificate-secret-password
+                  key: password
+            - name: ObjectKafkaKeyPassword
+              valueFrom:
+                secretKeyRef:
+                  name: certificate-secret-password
+                  key: password
+            - name: ObjectKafkaSourceKeyStorePassword
+              valueFrom:
+                secretKeyRef:
+                  name: certificate-secret-password
+                  key: password
+            - name: ObjectKafkaSourceKeyPassword
+              valueFrom:
+                secretKeyRef:
+                  name: certificate-secret-password
+                  key: password
+            - name: ObjectKafkaTargetKeyStorePassword
+              valueFrom:
+                secretKeyRef:
+                  name: certificate-secret-password
+                  key: password
+            - name: ObjectKafkaTargetKeyPassword
+              valueFrom:
+                secretKeyRef:
+                  name: certificate-secret-password
+                  key: password
+            - name: KafkaInputKeyPassword
+              valueFrom:
+                secretKeyRef:
+                  name: certificate-secret-password
+                  key: password
+            - name: KafkaInputKeyStorePassword
+              valueFrom:
+                secretKeyRef:
+                  name: certificate-secret-password
+                  key: password
+            - name: KafkaOutputKeyPassword
+              valueFrom:
+                secretKeyRef:
+                  name: certificate-secret-password
+                  key: password
+            - name: KafkaOutputKeyStorePassword
+              valueFrom:
+                secretKeyRef:
+                  name: certificate-secret-password
+                  key: password
+            - name: InboundKafkaKeyPassword
+              valueFrom:
+                secretKeyRef:
+                  name: certificate-secret-password
+                  key: password
+            - name: InboundKafkaKeyStorePassword
+              valueFrom:
+                secretKeyRef:
+                  name: certificate-secret-password
+                  key: password
+            - name: OutboundKafkaKeyPassword
+              valueFrom:
+                secretKeyRef:
+                  name: certificate-secret-password
+                  key: password
+            - name: OutboundKafkaKeyStorePassword
+              valueFrom:
+                secretKeyRef:
+                  name: certificate-secret-password
+                  key: password
+            - name: KafkaConsumerKeyStorePassword
+              valueFrom:
+                secretKeyRef:
+                  name: certificate-secret-password
+                  key: password
+            - name: KafkaConsumerKeyPassword
+              valueFrom:
+                secretKeyRef:
+                  name: certificate-secret-password
+                  key: password
+            - name: KafkaSourceKeyPassword
+              valueFrom:
+                secretKeyRef:
+                  name: certificate-secret-password
+                  key: password
+            - name: BW_PROFILE
+              value: K8s
+            - name: CUSTOM_LOGBACK
+              value: 'true'
+            - name: BW_APP_MONITORING_CONFIG
+              value: '{"url":"http://tibcobwcemon-sit.csddistribution-stg.svc.cluster.local:80"}'
+            - name: BW_JMX_CONFIG
+              value: '9099'
+            - name: BW_ENGINE_THREADCOUNT
+              value: '8'
+            - name: BW_LOGLEVEL
+              value: ERROR
+            - name: BW_APPLICATION_JOB_FLOWLIMIT
+              value: '40'
+            - name: BW_JAVA_OPTS
+              value: "-Xmx1152m -Xms512m -XX:NewSize=128m -XX:MaxNewSize=256m -Dbw.frwk.event.subscriber.instrumentation.enabled=false -Dbw.engine.enable.memory.saving.mode=true -Dcom.sun.management.jmxremote=false -Dcom.sun.management.jmxremote.authenticate=false -Dcom.sun.management.jmxremote.ssl=false -Dcom.sun.management.jmxremote.local.only=false -Dcom.sun.management.jmxremote.port=5555 -Dcom.sun.management.jmxremote.rmi.port=5555 -Djava.rmi.server.hostname=127.0.0.1 -Dbw.engine.opentelemetry.enable=false -Dbw.engine.opentelemetry.span.exporter=com.tibco.bw.opentelemetry.exporter.jaeger -Dbw.engine.opentelemetry.span.exporter.endpoint=http://jaeger-collector.cite-mon-stg.svc.cluster.local:14250/api/traces -Dcom.tibco.bw.kafka.receiver.RetryFailedCommit=true -Djava.property.com.tibco.tibjms.connect.attempts=18,10000 -Djava.property.com.tibco.tibjms.reconnect.attempts=36,10000"
+            - name: BW_JAVA_GC_OPTS
+              value: "-XX:+UseG1GC -XX:-UseGCOverheadLimit -XX:MaxGCPauseMillis=100 -XX:MetaspaceSize=128m -XX:MaxMetaspaceSize=256m -XX:GCTimeRatio=19"
+            - name: BW_PROMETHEUS_ENABLE
+              value: 'false'
+          envFrom:
+            - secretRef:
+                name: wmstjdc-deliverynote-afs-chn-sub-credentials-sit
+            - configMapRef:
+                name: wmstjdc-deliverynote-afs-chn-sub-configmap-sit
+          resources:
+            requests:
+              memory: 1152Mi
+              cpu: 125m
+            limits:
+              memory: 1728Mi
+              cpu: 1000m
+      terminationGracePeriodSeconds: 90
+      imagePullSecrets:
+        - name: registry-tools-3stripes-net-cred
+      securityContext:
+        fsGroup: 1000
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroupChangePolicy: Always
+        seccompProfile:
+          type: RuntimeDefault
+      volumes:
+        - emptyDir: {}
+          name: tibcohome
+        - name: certs-share
+          projected:
+            sources:
+              - secret:
+                  name: wmstjdc-deliverynote-afs-chn-sub-secret-sit
