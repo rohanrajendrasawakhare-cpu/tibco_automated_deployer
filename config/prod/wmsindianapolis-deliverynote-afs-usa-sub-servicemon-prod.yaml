@@ -2,15 +2,15 @@ apiVersion: monitoring.coreos.com/v1
 kind: ServiceMonitor
 metadata:
   labels:
-    typeserv: ${repoName}
-  name: ${repoName}-svcmon
-  namespace: ${podNamespace}
+    typeserv: wmsindianapolis-deliverynote-afs-usa-sub
+  name: wmsindianapolis-deliverynote-afs-usa-sub-svcmon
+  namespace: csddistribution-stg
 spec:
   selector:
     matchLabels:
-      typeserv: ${repoName}
+      typeserv: wmsindianapolis-deliverynote-afs-usa-sub
   endpoints:
-  - port: bwce-metrics
-    path: "/metrics"
-    scheme: http
-    interval: 15s
+    - port: bwce-metrics
+      path: "/metrics"
+      scheme: http
+      interval: 15s

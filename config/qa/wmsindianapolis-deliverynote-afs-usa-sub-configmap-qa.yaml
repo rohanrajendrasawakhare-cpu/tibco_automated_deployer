@@ -1,17 +1,17 @@
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: ${repoName}-configmap-${environment}
+  name: wmsindianapolis-deliverynote-afs-usa-sub-configmap-qa
 data:
   AuditErrorLogger: tibcoError
   AuditErrorLoglevel: debug
   AuditLogLevel: debug
   AuditLogger: tibcoAudit
-  BusinessObject: ${businessObject}
-  ComponentType: ${componentType}
+  BusinessObject: deliverynote
+  ComponentType: sub
   ConsoleAlertLoggingEnabled: 'true'
   ConsoleLoggingEnabled: 'true'
-  DeploymentENV: ${environment}
+  DeploymentENV: qa
   EMSSSLSecurityProvider: SUN
   EMSTrustStoreLocation: /resources/addons/certs/emsserver.truststore.jks
   ErrorCode: TIBCO-BW-PALETTE-KAFKA-500014
@@ -19,7 +19,7 @@ data:
   ExceptionLookupFile: /resources/addons/exceptionLookup/ExceptionLookup.csv
   ExplicitRecoverable: 'false'
   FWErrorHTTPClient: bwcelib.ErrorHttpClientResource
-  FWErrorServiceHostName: bwceadialmalertcreationservice-${environment}.cite-mon-stg.svc.cluster.local
+  FWErrorServiceHostName: bwceadialmalertcreationservice-qa.cite-mon-stg.svc.cluster.local
   FWErrorServicePort: '80'
   FWErrorServiceResourcePath: /adialmalertcreation
   FWLogHTTPClient: bwcelib.LogHttpClientResource
@@ -33,7 +33,7 @@ data:
   FrameworkLogger: tibcoFramework
   HTTPConnectionTimeout: '30000'
   HTTPIdleConnectionTimeout: '3000'
-  HTTPKeyStoreLocation: ${target.keystore}
+  HTTPKeyStoreLocation: /resources/addons/certs/indmiftest.adidas.com.jks
   HTTPMaxTotConnectionPerHost: '20'
   HTTPMaxTotalConnection: '200'
   HTTPRefreshInterval: '3600000'
@@ -41,39 +41,39 @@ data:
   HTTPSSLSecurityProvider: SUN
   HTTPSocketTimeout: '30000'
   HTTPUserName: svc_wm_int
-  InterfaceID: '${interfaceId}'
+  InterfaceID: '6718'
   InterfaceSourceProtocol: JMS
   InterfaceTargetProtocol: REST
   JMSMaxSessions: '5'
   JMSPollingInterval: '2'
   JMSRefreshInterval: '3600000'
   JNDIInitialContextFactory: com.tibco.tibjms.naming.TibjmsInitialContextFactory
-  KibanaENV: ${environment}
+  KibanaENV: qa
   KibanaErrorLoglevel: ERROR
   KibanaLoglevel: INFO
-  Leanixid: ${leanixId}
-  ObjectEMSQueueConnectionFactory: QueueConnectionFactory-EMEA-FRA-${envUpper}-EMS-TRANSAC
-  ObjectEMSQueueTopicSub: ${envUpper}.adidasgroup.eai.bwce.${targetSystem}.${businessObject}.asynch.${componentVerb}.v1
-  ObjectEMSTopicConnectionFactory: TopicConnectionFactory-EMEA-FRA-${envUpper}-EMS-TRANSAC
-  ObjectEMSUrl: ${emsEnv.url}
-  ObjectEMSUsername: EMS_${targetSystemUpper}_${envUpper}
-  ObjectHTTPHostname: ${target.httpHostname}
-  ObjectHTTPPort: '${target.httpPort}'
-  RESTPath: ${target.restPath}
+  Leanixid: 6a5d92bd-90c5-4492-b804-dead8b04103a
+  ObjectEMSQueueConnectionFactory: QueueConnectionFactory-EMEA-FRA-QA-EMS-TRANSAC
+  ObjectEMSQueueTopicSub: QA.adidasgroup.eai.bwce.wmsindianapolis.deliverynote.asynch.subscribe.v1
+  ObjectEMSTopicConnectionFactory: TopicConnectionFactory-EMEA-FRA-QA-EMS-TRANSAC
+  ObjectEMSUrl: tcp://QATBOEMSFRK1.adscld.biz:7222,tcp://QATBOEMSFRK.adscld.biz:7222
+  ObjectEMSUsername: EMS_WMSINDIANAPOLIS_QA
+  ObjectHTTPHostname: indmiftest.adidas.com
+  ObjectHTTPPort: '443'
+  RESTPath: /invoke/RouterOperations/receiveXMLDocumentForXMLResponse/
   RecoverySleepTime: '60000'
-  RepoName: ${repoName}
+  RepoName: wmsindianapolis-deliverynote-afs-usa-sub
   RestActivityTimeOut: '60'
   RestCodesNonRecovError: 400,409
   RestRetryCount: '3'
   RestSleep: '30000'
-  ScenarioID: '${scenarioId}'
-  ServiceUrl: ${repoNameFlat}.${environment}.he.k8s.emea.adsint.biz/${businessObject}
-  SourceSystem: ${sourceSystem}
-  TargetSystem: ${targetSystem}
+  ScenarioID: '1556'
+  ServiceUrl: wmsindianapolisdeliverynoteafsusasub.qa.he.k8s.emea.adsint.biz/deliverynote
+  SourceSystem: afs
+  TargetSystem: wmsindianapolis
   WebserviceAlertLoggingEnabled: 'true'
   WebserviceLoggingEnabled: 'false'
   auditPayloadEnabled: 'true'
   enableRecoverySleep: 'true'
   errorPayloadEnabled: 'true'
   eventVersion: '1.0'
-  InterfaceLeanIXURL: ${interfaceLeanIXURL}
+  InterfaceLeanIXURL: https://adidas.leanix.net/adidasProduction/factsheet/Interface/ID_of_Interface/6a5d92bd-90c5-4492-b804-dead8b04103a

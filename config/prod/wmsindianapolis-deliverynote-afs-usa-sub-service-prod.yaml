@@ -2,15 +2,15 @@ apiVersion: v1
 kind: Service
 metadata:
   labels:
-    typeserv: ${repoName}
-  name: ${repoName}-svc
-  namespace: ${podNamespace}
+    typeserv: wmsindianapolis-deliverynote-afs-usa-sub
+  name: wmsindianapolis-deliverynote-afs-usa-sub-svc
+  namespace: csddistribution-stg
 spec:
   ports:
-  - name: bwce-metrics
-    port: 9095
-    protocol: TCP
-    targetPort: 9095
+    - name: bwce-metrics
+      port: 9095
+      protocol: TCP
+      targetPort: 9095
   selector:
-    typeserv: ${repoName}
+    typeserv: wmsindianapolis-deliverynote-afs-usa-sub
   type: ClusterIP
