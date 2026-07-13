@@ -8,21 +8,21 @@ metadata:
     managed-by: prebuild
 data:
   # --- Interface identity (from the UI) ---
-  INTERFACE_ID: "5678"
-  SCENARIO_ID: "4356"
-  INTERFACE_LEANIX_URL: "https://adidas.leanix.net/adidasProduction/factsheet/Interface/5678"
+  INTERFACE_ID: "8932"
+  SCENARIO_ID: "6457"
+  INTERFACE_LEANIX_URL: "https://adidas.leanix.net/adidasProduction/factsheet/Interface/8932"
   ENVIRONMENT: "DEV"
 
   # --- Source system (resolved from metadata.sources) ---
-  SOURCE_SYSTEM: "dtc"
-  SOURCE_HOST: "dtc.svc.internal"
+  SOURCE_SYSTEM: "afs"
+  SOURCE_HOST: "afs.svc.internal"
   SOURCE_PORT: "8443"
-  SOURCE_USER: "dtc_svc"
+  SOURCE_USER: "afs_svc"
 
   # --- Target system (resolved from metadata.targets) ---
-  TARGET_SYSTEM: "turkey"
-  TARGET_JDBC_URL: "jdbc:tibco://turkey.svc.internal:1521/turkey"
-  TARGET_HOST: "turkey.svc.internal"
+  TARGET_SYSTEM: "wms"
+  TARGET_JDBC_URL: "jdbc:tibco://wms.svc.internal:1521/wms"
+  TARGET_HOST: "wms.svc.internal"
 
   # --- TIBCO EMS (resolved by namespace) ---
   EMS_SERVER_URL: "tcp://ems-payments.dev.internal:7222"
