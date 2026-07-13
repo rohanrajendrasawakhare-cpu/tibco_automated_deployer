@@ -25,14 +25,14 @@ spec:
           resources:
             requests:
               cpu: "125m"
-              memory: "768Mi"
-            limits:
-              cpu: "750m"
               memory: "1152Mi"
+            limits:
+              cpu: "1000m"
+              memory: "1728Mi"
           env:
             # --- Heap memory: -Xms = mean, -Xmx = max (per tuning doc) ---
             - name: JAVA_OPTS
-              value: "-Xms512m -Xmx924m"
+              value: "-Xms512m -Xmx1152m"
           # ConfigMap supplies the EMS/Kafka tuning (max sessions, flow limit).
           envFrom:
             - configMapRef:
